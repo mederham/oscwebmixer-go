@@ -206,6 +206,7 @@ function selectAux(channel) {
 	document.body.style.setProperty("--tint", hexToRgb(aux.colour) || defaultTint);
 	auxIcon.src = iconSrc(aux.icon);
 	auxLabel.textContent = aux.label || ("Aux " + aux.channel);
+	document.title = `${auxLabel.textContent} - OSCWebMixer`;
 	panToggleWrap.hidden = !aux.stereo;
 	panToggle.checked = false;
 	document.body.classList.remove("panning");
@@ -238,6 +239,7 @@ function buildAux(list) {
 		selectedAux = null;
 		auxIcon.src = "";
 		auxLabel.textContent = "Select aux…";
+		document.title = "OSCWebMixer";
 		panToggleWrap.hidden = true;
 		buildSources(layoutFor(null));
 		document.body.classList.add("picking-aux");

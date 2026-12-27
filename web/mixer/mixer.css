@@ -22,12 +22,14 @@ body.disconnected::before {
 	color: #fff;
 	padding: 0.5rem;
 	text-align: center;
+	position: relative;
+	z-index: 30; /* above #aux-picker's overlay */
 }
-body.status-starting::before { content: "connecting to desk…"; background: #336699; }
-body.status-reloading::before { content: "reloading session…"; background: #336699; }
-body.status-degraded::before { content: "desk offline"; background: #a80; }
-body.locked::before { content: "personal mixing locked"; background: #555; }
-body.disconnected::before { content: "disconnected — reconnecting…"; background: #a33; }
+body.status-starting::before { content: "Connecting to mixing console..."; background: #336699; }
+body.status-reloading::before { content: "Reloading session..."; background: #336699; }
+body.status-degraded::before { content: "Mixing console offline"; background: #a80; }
+body.locked::before { content: "Personal mixing locked"; background: #555; }
+body.disconnected::before { content: "OSCWebMixer disconnected. Reconnecting..."; background: #a33; }
 
 header {
 	display: flex;
@@ -49,6 +51,7 @@ header {
 	font-weight: 600;
 	cursor: pointer;
 }
+body:has(#aux-picker:empty) #aux-trigger { display: none; } /* no auxes loaded/enabled — nothing to pick */
 #aux-icon {
 	width: 1.4rem;
 	height: 1.4rem;
